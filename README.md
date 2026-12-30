@@ -15,7 +15,7 @@ Portal web oficial da **Igreja Cristã Evangélica Nova Vida em São Paulo** (fu
 - **Notificações por E-mail:** [Resend API](https://resend.com/) com templates HTML responsivos
 - **WhatsApp Engine:** Sanitização internacional e links diretos para atendimento pastoral (`wa.me`)
 - **Containerização:** [Docker](https://www.docker.com/) & Docker Compose
-- **Deploy:** Hostinger Static Web Hosting via script automatizado FTP em PowerShell (`deploy-dev.ps1`)
+- **Deploy:** Hostinger Static Web Hosting via script automatizado FTP em PowerShell (`scripts/deploy-dev.ps1`)
 
 ---
 
@@ -41,7 +41,7 @@ Portal web oficial da **Igreja Cristã Evangélica Nova Vida em São Paulo** (fu
 1. **Clonar o repositório:**
    ```bash
    git clone https://github.com/sandrofreitas-web/icenvsp.com.br.git
-   cd igreja-crist-evan
+   cd icenv_site
    ```
 
 2. **Configurar as Variáveis de Ambiente:**
@@ -70,7 +70,7 @@ Portal web oficial da **Igreja Cristã Evangélica Nova Vida em São Paulo** (fu
 Para compilar a aplicação e enviar via FTP diretamente para o domínio de teste da Hostinger:
 
 ```powershell
-pwsh -File .\deploy-dev.ps1
+pwsh -File .\scripts\deploy-dev.ps1
 ```
 
 - **Ambiente de Homologação:** [https://limegreen-salamander-658473.hostingersite.com](https://limegreen-salamander-658473.hostingersite.com)
@@ -80,5 +80,5 @@ pwsh -File .\deploy-dev.ps1
 
 ## 🔒 Segurança e Banco de Dados (Supabase)
 
-O script SQL de criação de todas as tabelas e políticas de Row Level Security (RLS) encontra-se em [`schema.sql`](./schema.sql).
+O script SQL de criação de todas as tabelas e políticas de Row Level Security (RLS) encontra-se em [`supabase/schema.sql`](./supabase/schema.sql).
 Execute o conteúdo do arquivo no **SQL Editor** do Supabase para inicializar a estrutura completa.

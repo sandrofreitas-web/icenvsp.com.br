@@ -11,10 +11,10 @@ O ambiente de desenvolvimento usa **Docker** para garantir consistência entre m
 
 | Item | Valor |
 |---|---|
-| Imagem base | `node:20-alpine` |
-| Container | `igreja-crist-evan-web-1` |
-| Porta exposta | `3000` (host) → `3000` (container) |
-| URL local | http://localhost:3000 |
+| Imagem base | `node:22-alpine` |
+| Container | `icenv_site-web-1` |
+| Porta exposta | `127.0.0.1:3070` (host) → `3000` (container) |
+| URL local | http://localhost:3070 |
 
 ---
 
@@ -23,13 +23,13 @@ O ambiente de desenvolvimento usa **Docker** para garantir consistência entre m
 ### `Dockerfile`
 
 ```dockerfile
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
-# Instala dependências antes de copiar o código (aproveita cache Docker)
-COPY package.json ./
-RUN npm install
+# Instala dependências antes de copiar todo o código para aproveitar o cache do Docker
+COPY package.json package-lock.json ./
+RUN npm ci
 
 # Copia o restante do código
 COPY . .
@@ -45,21 +45,15 @@ CMD ["npm", "run", "dev"]
 services:
   web:
     build: .
-    container_name: igreja-crist-evan-web-1
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3070:3000"
     volumes:
-      - .:/app                    # Hot reload: código fonte montado
-      - /app/node_modules         # Evita sobrescrever node_modules do container
-      # Compartilha credenciais Hostinger MCP com o container:
-      - C:\Users\salmeida\AppData\Roaming\hostinger-mcp:/root/.config/hostinger-mcp
+      - .:/app
+      - /app/node_modules
     environment:
-      - CHOKIDAR_USEPOLLING=true  # Necessário para hot reload no Windows
+      - CHOKIDAR_USEPOLLING=true
       - WATCHPACK_POLLING=true
 ```
-
-> [!note]
-> O volume de `hostinger-mcp` permite que o container tenha acesso às credenciais da Hostinger para operações via MCP sem precisar reautenticar.
 
 ---
 
@@ -67,37 +61,31 @@ services:
 
 ### Iniciar o ambiente
 
-```bash
-# Garantir branch correto
-git checkout dev-full
-
+```powershell
 # Subir container em background
-docker-compose up -d
+docker compose up -d
 
 # Ver logs em tempo real (Ctrl+C para sair)
-docker logs -f igreja-crist-evan-web-1
+docker compose logs -f web
 ```
 
-### Rebuild completo (quando mudar dependências)
+### Rebuild completo (quando mudar dependências ou Dockerfile)
 
-```bash
-# Para e remove o container atual
-docker-compose down
+```powershell
+docker compose up -d --build --renew-anon-volumes
+```
 
-# Reconstrói a imagem do zero e sobe
-docker-compose up --build -d
+### Lint e Build
+
+```powershell
+docker compose exec web npm run lint
+docker compose exec web npm run build
 ```
 
 ### Parar o ambiente
 
-```bash
-docker-compose down
-```
-
-### Verificar status
-
-```bash
-docker ps
+```powershell
+docker compose down
 ```
 
 ---
@@ -107,11 +95,11 @@ docker ps
 O container executa:
 
 ```bash
-vite --port=3000 --host=0.0.0.0
+vite --port=3000 --host=0.0.0.0 --mode development
 ```
 
-- `--host=0.0.0.0` → torna o servidor acessível de fora do container (necessário para o mapeamento de porta funcionar)
-- `--port=3000` → porta fixa configurada no `docker-compose.yml`
+- `--host=0.0.0.0` → torna o servidor acessível de fora do container
+- `--port=3000` → porta interna mapeada para `127.0.0.1:3070` no host
 
 ---
 
@@ -120,19 +108,33 @@ vite --port=3000 --host=0.0.0.0
 | Sintoma | Causa Provável | Solução |
 |---|---|---|
 | Hot reload não funciona | `CHOKIDAR_USEPOLLING` não ativo | Verificar variáveis de ambiente no `docker-compose.yml` |
-| Porta 3000 em uso | Outro container ou processo | `docker-compose down` e reiniciar |
-| Módulos não encontrados | `node_modules` desatualizado | `docker-compose up --build -d` |
-| Erro de permissão de volume | WSL/Windows path issue | Verificar caminho no `docker-compose.yml` |
+| Porta 3070 em uso | Outro container ou processo | `docker compose down` e reiniciar |
+| Módulos não encontrados / `ENOENT` | Volume `/app/node_modules` desatualizado | `docker compose up -d --build --renew-anon-volumes` |
+| `no configuration file provided` | Comando rodado fora da pasta do projeto | `cd C:\Docker\projects\icenv_site` |
 
 ---
 
 ## `.dockerignore`
 
-Os seguintes arquivos **não** são copiados para a imagem:
+Os seguintes arquivos/pastas **não** são copiados para a imagem Docker:
 
 ```
-node_modules/
-dist/
-.env
-.git/
+node_modules
+dist
+build
+.git
+.github
+.dockerignore
+Dockerfile
+docker-compose.yml
+.env*
+*.zip
+*.log
+docs
+vault
+.agents
+.obsidian
+.interface-design
+scripts
+supabase
 ```

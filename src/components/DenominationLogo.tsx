@@ -1,4 +1,4 @@
-import logoICE from '../Logo_Denominacao_ICE.png';
+import logoICE from '../assets/images/logo-denominacao-ice.png';
 
 interface DenominationLogoProps {
   className?: string;

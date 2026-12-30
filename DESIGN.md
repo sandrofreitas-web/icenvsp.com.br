@@ -97,28 +97,31 @@ spacing:
 
 The design system is built for an institution that balances a century of theological tradition with a vibrant, modern community presence. The brand personality is **Solemn yet Welcoming**—it avoids the coldness of purely corporate design and the fleeting nature of trendy consumer apps.
 
-The visual style is **Corporate Modern with Editorial Grace**. It leverages heavy whitespace and high-quality typography (Minimalism) while introducing warmth through gold accents and deep, trustworthy blues. The aesthetic should evoke a sense of permanence, reliability, and spiritual peace. 
+The visual style is **Historical Reverence with Contemporary Clarity** ("Nossas raízes permanecem, nossa comunicação evolui"). It leverages generous whitespace and high-quality typography while introducing warmth and life through deep oceanic teal tones, balanced neutrals, and soft ice-blue accents. The aesthetic evokes a sense of permanence, reliability, and spiritual peace.
 
 Key visual principles:
-- **Refinement:** High contrast between serif headings and sans-serif body text.
-- **Clarity:** Uncluttered layouts that allow for contemplation.
-- **Trust:** A dominant palette of deep blues that suggests institutional stability.
+- **Refinement:** High contrast between Quartens serif headings and Century Gothic / Inter functional text.
+- **Clarity:** Uncluttered layouts that allow for contemplation and reflection.
+- **Trust & Reverence:** A dominant palette of deep teal-navy (#0C3945) and growth teal (#2A8182) that communicates institutional stability and renewal.
 
 ## Colors
 
-The palette is anchored by a triad of blues and a singular metallic accent. **Primary Blue (#007CC3)** serves as the main interactive color, while **Primary Dark (#005A8E)** is reserved for headers, footers, and high-importance institutional backgrounds.
+The official palette is based on the 2026 ICENV Brand Identity manual:
 
-**Gold Accent (#C9A84C)** is used sparingly to denote excellence, sacredness, or call-to-action highlights. It should never be used for large background areas; instead, it acts as a "light" within the interface. 
+- **Primary / Solidez, Confiança e Reverência (#0C3945):** Deep ocean teal / navy serving as the foundational brand color for headers, footers, prominent buttons, and deep backgrounds.
+- **Secondary / Renovação, Vida e Crescimento (#2A8182):** Balanced vibrant teal for secondary actions, accents, active states, and sub-elements.
+- **Neutral Dark / Sobriedade, Equilíbrio e Atemporalidade (#515252):** Sophisticated graphite grey for body text, muted labels, and borders.
+- **Accent / Leveza e Suavidade (#BBD2D0):** Soft muted ice-teal used for highlights, badges, borders, and subtle backgrounds.
 
-The neutral palette uses a deep navy-tinted black (**#1A1A2E**) for text to ensure readability while maintaining the "Solemn" tone, avoiding the harshness of pure black. Backgrounds should transition between pure white and **Alt Surface (#F8FAFC)** to define content sections without using heavy borders.
+The background transitions between pure white (`#FFFFFF`) and warm soft surfaces (`#F8FAFB`, `#F0F4F5`) to delineate sections without heavy borders.
 
 ## Typography
 
-This design system employs a classic "Serif for Headlines, Sans for Body" pairing to establish authority and modern legibility.
+This design system employs the official brand pairing:
 
-- **Playfair Display** is used for all "Display" and "Headline" levels. It carries the "Century-old institution" weight. Use "SemiBold" or "Bold" for headers to ensure the thin strokes of the serif remain legible against photographic backgrounds.
-- **Inter** is used for all functional text. Its neutral, utilitarian nature provides a clean "Modern" contrast to the serif headers.
-- **Labels** (caps/small headers) should use Inter with increased letter spacing to create a sense of organized hierarchy.
+- **Quartens** is used for main display titles, section headings, and hero headlines (with fallbacks to *Cormorant Garamond* and *Georgia*). It embodies the solemnity of a century-old institution (founded in 1912).
+- **Century Gothic** & **Inter** are used for all functional UI text, subheaders, and body copy. Their geometric clarity ensures optimal readability and modern legibility across all screens.
+- **Labels & Badges:** Uppercase font with subtle letter-spacing (0.05em) in Century Gothic or Inter.
 
 ## Layout & Spacing
 
@@ -126,43 +129,37 @@ The layout follows a **Fixed Grid** philosophy for desktop to maintain a dignifi
 
 - **Grid:** 12-column system on desktop, 4-column on mobile.
 - **Rhythm:** An 8px base unit drives all padding and margins. 
-- **White Space:** Generous vertical spacing (**Section Gaps**) is encouraged to give the content "room to breathe," reflecting a peaceful and welcoming environment.
+- **White Space:** Generous vertical spacing (**Section Gaps: 80px**) is encouraged to give content room to breathe.
 - **Breakpoints:** Mobile (under 600px), Tablet (600px - 1024px), Desktop (1024px+). On mobile, horizontal margins shrink to 16px to maximize reading area.
 
 ## Elevation & Depth
 
-To maintain a "Solemn" and "Institutional" feel, this design system avoids aggressive shadows. Depth is primarily communicated through **Tonal Layers**.
+To maintain a "Solemn" and "Institutional" feel, this design system avoids aggressive drop shadows. Depth is primarily communicated through **Tonal Layers**.
 
-- **Surface Levels:** Use `#FFFFFF` for the main content and `#F8FAFC` (Alt Surface) for secondary containers or "well" components.
-- **Shadows:** When necessary (e.g., for dropdowns or modals), use an **Ambient Shadow** that is extremely diffused: `0px 10px 30px rgba(26, 26, 46, 0.05)`. The tint should always be a low-opacity version of the Text Main color.
-- **Dividers:** Use subtle 1px strokes in `#E8F4FB` (Primary Light) to separate content without creating visual noise.
+- **Surface Levels:** Use `#FFFFFF` for main cards and `#F8FAFB` / `#EDF3F5` for secondary wells or container sections.
+- **Shadows:** Extremely diffused ambient shadow: `0px 8px 24px -4px rgba(12, 57, 69, 0.08)`.
+- **Dividers:** Use subtle 1px strokes in `#E2ECF0` or `#BBD2D0` with opacity.
 
 ## Shapes
 
-The shape language is **Soft (0.25rem)**. 
+The shape language is **Soft (0.25rem - 0.75rem)**.
 
-Sharp corners (0px) are too aggressive and "Brutalist," while fully rounded/pill shapes (3) are too "Playful/Tech." The **Soft** roundedness level provides a gentle, modern touch that feels approachable while retaining the structured, rectangular integrity of traditional institutional documents. 
-
-- **Buttons & Inputs:** 4px (0.25rem) corner radius.
-- **Cards:** 8px (0.5rem) corner radius for a slightly softer feel on larger surface areas.
+- **Buttons & Inputs:** 6px to 8px (0.375rem - 0.5rem) corner radius.
+- **Cards & Modals:** 12px to 16px (0.75rem - 1rem) corner radius for an inviting, refined presence.
 
 ## Components
 
 ### Buttons
-- **Primary:** Background `#007CC3`, Text `#FFFFFF`. Solid fill, no gradient.
-- **Secondary:** Background `Transparent`, Border 1px `#007CC3`, Text `#007CC3`.
-- **CTA/Accent:** Background `#C9A84C`, Text `#FFFFFF`. Used for "Join Us" or "Donate."
+- **Primary:** Background `#0C3945`, Text `#FFFFFF`. Solid fill, smooth hover transition to `#2A8182`.
+- **Secondary:** Background `Transparent`, Border 1px `#2A8182`, Text `#0C3945`.
+- **Accent / Call-to-Action:** Background `#2A8182`, Text `#FFFFFF`.
 
 ### Input Fields
-- Use a white background with a 1px border of `#64748B` (Text Muted). 
-- On focus, the border changes to `#007CC3` with a subtle 2px glow of the same color at 10% opacity.
+- Use a white or slate-50 background with a 1px border of `#D6E3E8`. 
+- On focus, the border changes to `#2A8182` with a subtle ring in `#0C3945`/10%.
 
 ### Cards
-- Use for event listings or ministries. Background `#FFFFFF` with a 1px border of `#E8F4FB`. 
-- No shadow by default; on hover, apply the Ambient Shadow defined in the Elevation section and a subtle 2px upward shift.
+- Clean card design with `#FFFFFF` background, subtle 1px border in `#E2ECF0`, and ambient shadow on hover.
 
-### Chips/Badges
-- Small labels for categories (e.g., "Youth," "Missions"). Use `#E8F4FB` background with `#005A8E` text. Use uppercase Inter labels at 12px.
-
-### Lists
-- Use Custom icons (e.g., a small gold chevron or cross) instead of standard bullet points to reinforce institutional identity.
+### Badges & Tags
+- Soft badges with `#BBD2D0`/20 background and `#0C3945` or `#2A8182` text.

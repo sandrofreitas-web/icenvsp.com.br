@@ -543,18 +543,28 @@ export default function SermoesView({
                 </span>
               </div>
             ) : filteredSermons.length === 0 ? (
-              <div className="py-16 text-center space-y-4 bg-white rounded-2xl border border-gray-200">
-                <p className="text-text-muted text-base">
+              <div className="py-12 sm:py-16 text-center space-y-4 bg-white rounded-2xl border border-gray-200 p-6 sm:p-10 max-w-xl mx-auto shadow-xs">
+                <div className="h-14 w-14 rounded-2xl bg-[#0c3945]/10 text-[#0c3945] flex items-center justify-center mx-auto mb-2">
+                  <Play className="h-7 w-7 text-[#2a8182] fill-current ml-0.5" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 font-sans">
+                  {language === 'pt' ? 'Transmissões e Pregações ao Vivo' : 'Live Streams and Sermons'}
+                </h3>
+                <p className="text-text-muted text-sm leading-relaxed">
                   {language === 'pt'
-                    ? 'Nenhum sermão encontrado com os filtros selecionados.'
-                    : 'No sermons found matching your criteria.'}
+                    ? 'Nossas mensagens expositivas e transmissões dos cultos de domingo são veiculadas no Instagram oficial da igreja.'
+                    : 'Our weekly expository preaching and Sunday service broadcasts are featured directly on our official Instagram profile.'}
                 </p>
-                <button
-                  onClick={handleResetVideoFilters}
-                  className="px-6 py-2.5 bg-primary text-white rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-primary-container transition-all"
-                >
-                  {language === 'pt' ? 'Limpar Filtros' : 'Reset Filters'}
-                </button>
+                <div className="pt-3">
+                  <a
+                    href="https://www.instagram.com/icenovavidasp/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-[#0c3945] hover:bg-[#2a8182] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95"
+                  >
+                    <span>{language === 'pt' ? 'Acessar @icenovavidasp no Instagram' : 'Open @icenovavidasp on Instagram'}</span>
+                  </a>
+                </div>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -582,7 +582,7 @@ export default function SobreView({ language, onChangeTab, activeSubTab, setActi
                     <div className="bg-neutral-950 rounded-2xl p-4 border border-neutral-800 space-y-3 font-mono text-xs text-neutral-300">
                       <div>
                         <span className="block text-[10px] text-neutral-500 font-bold uppercase">{language === 'pt' ? 'CHAVE PIX (CNPJ)' : 'PIX KEY (CNPJ)'}</span>
-                        <span className="text-secondary-container font-bold text-sm select-all">60.123.456/0001-77</span>
+                        <span className="text-secondary-container font-bold text-sm select-all">48.222.723/0001-61</span>
                       </div>
                       <div className="pt-2 border-t border-neutral-900 grid grid-cols-2 gap-2">
                         <div>
@@ -595,17 +595,17 @@ export default function SobreView({ language, onChangeTab, activeSubTab, setActi
                         </div>
                         <div className="pt-1">
                           <span className="block text-[10px] text-neutral-500 font-bold uppercase">{language === 'pt' ? 'AGÊNCIA' : 'AGENCY'}</span>
-                          <span className="font-bold text-neutral-200">0123-4</span>
+                          <span className="font-bold text-neutral-200">2017</span>
                         </div>
                         <div className="pt-1">
                           <span className="block text-[10px] text-neutral-500 font-bold uppercase">{language === 'pt' ? 'CONTA CORRENTE' : 'ACCOUNT'}</span>
-                          <span className="font-bold text-neutral-200">98765-4</span>
+                          <span className="font-bold text-neutral-200">027770-3</span>
                         </div>
                       </div>
                     </div>
                   </div>
                   <p className="text-[10px] text-neutral-500 text-center italic">
-                    {language === 'pt' ? 'Igreja Cristã Evangélica Nova Vida — CNPJ 60.123.456/0001-77' : 'Nova Vida Christian Evangelical Church — Tax ID 60.123.456/0001-77'}
+                    {language === 'pt' ? 'Igreja Cristã Evangélica Nova Vida — CNPJ 48.222.723/0001-61' : 'Nova Vida Evangelical Christian Church — CNPJ 48.222.723/0001-61'}
                   </p>
                 </div>
 
@@ -840,26 +840,39 @@ export default function SobreView({ language, onChangeTab, activeSubTab, setActi
                 {/* Ministry 4 */}
                 <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 space-y-3 hover:shadow-md transition-shadow">
                   <div className="h-10 w-10 bg-[#0c3945]/10 text-[#0c3945] rounded-xl flex items-center justify-center">
-                    <Target className="h-5 w-5" />
+                    <Heart className="h-5 w-5 text-secondary" />
                   </div>
-                  <h3 className="font-sans font-black text-gray-950 text-base uppercase tracking-tight">{language === 'pt' ? 'Famílias & Casais' : 'Couples & Families'}</h3>
+                  <h3 className="font-sans font-black text-gray-950 text-base uppercase tracking-tight">{language === 'pt' ? 'Ação Social "Corpo & Alma"' : 'Corpo & Alma Outreach'}</h3>
                   <p className="text-xs text-gray-500 leading-relaxed">
                     {language === 'pt'
-                      ? 'Reuniões de casais e acampamentos direcionados a firmar e restaurar lares e casamentos sobre a rocha do evangelho.'
-                      : 'Couples meetups and retreats directed toward grounding and restoring homes and marriages on the rock of the gospel.'}
+                      ? 'Iniciativa contínua de amparo comunitário com distribuição sistemática de cestas de alimentos e acompanhamento pastoral a famílias em vulnerabilidade.'
+                      : 'Ongoing community benevolence initiative providing regular food baskets and pastoral support to families in need.'}
                   </p>
                 </div>
 
                 {/* Ministry 5 */}
                 <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 space-y-3 hover:shadow-md transition-shadow">
                   <div className="h-10 w-10 bg-[#0c3945]/10 text-[#0c3945] rounded-xl flex items-center justify-center">
-                    <Coins className="h-5 w-5" />
+                    <Coins className="h-5 w-5 text-amber-600" />
                   </div>
-                  <h3 className="font-sans font-black text-gray-950 text-base uppercase tracking-tight">{language === 'pt' ? 'Ação Social & Compaixão' : 'Social Action & Mercy'}</h3>
+                  <h3 className="font-sans font-black text-gray-950 text-base uppercase tracking-tight">{language === 'pt' ? 'Gestão Financeira Bíblica' : 'Financial Stewardship'}</h3>
                   <p className="text-xs text-gray-500 leading-relaxed">
                     {language === 'pt'
-                      ? 'Nossa ação de socorro prático na comunidade norte de SP, distribuindo cestas básicas e prestando assistência a famílias vulneráveis.'
-                      : 'Our practical relief work in northern SP community, distributing basic food baskets and assisting vulnerable families.'}
+                      ? 'Capacitação prática em 3 módulos: 1. Dinheiro x Bíblia (mordomia); 2. Dinheiro x Consumo (consciência); 3. Dinheiro x Planejamento (orçamento).'
+                      : 'Practical 3-module training: 1. Money & Scripture; 2. Money & Consumerism; 3. Money & Budget Planning.'}
+                  </p>
+                </div>
+
+                {/* Ministry 6 */}
+                <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6 space-y-3 hover:shadow-md transition-shadow">
+                  <div className="h-10 w-10 bg-[#0c3945]/10 text-[#0c3945] rounded-xl flex items-center justify-center">
+                    <Building2 className="h-5 w-5 text-primary" />
+                  </div>
+                  <h3 className="font-sans font-black text-gray-950 text-base uppercase tracking-tight">{language === 'pt' ? 'Salão Sylvia Brown Fernandes' : 'Sylvia Brown Hall'}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">
+                    {language === 'pt'
+                      ? 'Espaço social e comunitário dedicado à comunhão da igreja, celebrações pós-culto, estudos e encontros fraternos.'
+                      : 'Community and fellowship hall dedicated to post-worship gatherings, studies, and congregational celebrations.'}
                   </p>
                 </div>
 

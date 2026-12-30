@@ -3,6 +3,7 @@ import { Calendar, Clock, MapPin, X, Check, RefreshCw, Sparkles, ArrowRight, Bel
 import { Language, ChurchEvent } from '../types';
 import { DICTIONARY } from '../data';
 import { getEvents } from '../lib/supabase';
+import { getMealPublicEvents, mergeChurchEvents } from '../lib/mealPublicEvents';
 
 interface EventosViewProps {
   language: Language;
@@ -19,12 +20,12 @@ export default function EventosView({ language }: EventosViewProps) {
   const [attendeeEmail, setAttendeeEmail] = useState('');
   const [isRegistrationSuccess, setIsRegistrationSuccess] = useState(false);
 
-  // Fetch events from Supabase
+  // Fetch events from Supabase + MEAL public projection (non-blocking fallback)
   useEffect(() => {
     let active = true;
-    getEvents().then((data) => {
+    Promise.all([getMealPublicEvents(), getEvents()]).then(([mealItems, supabaseData]) => {
       if (active) {
-        setEvents(data);
+        setEvents(mergeChurchEvents(mealItems, supabaseData));
         setLoading(false);
       }
     });

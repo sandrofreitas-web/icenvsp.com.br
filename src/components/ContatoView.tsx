@@ -3,7 +3,7 @@ import { Send, Check, AlertCircle, Phone } from 'lucide-react';
 import { Language, MessageSubject } from '../types';
 import { DICTIONARY } from '../data';
 import { sendMessage } from '../lib/supabase';
-import churchFrontImg from '../20260823_174032 (2).png';
+import churchFrontImg from '../assets/images/fachada-contato.jpg';
 
 interface ContatoViewProps {
   language: Language;

@@ -29,19 +29,24 @@ export default function Footer({ onChangeTab, language }: FooterProps) {
             </div>
             <p className="text-sm text-gray-300 leading-relaxed font-sans">
               {language === 'pt'
-                ? 'Uma igreja de teologia bíblica reformada, liturgia acolhedora e compromisso profundo com o testemunho cristão no coração de São Paulo.'
-                : 'A church of reformed biblical theology, welcoming liturgy, and deep commitment to Christian witness in the heart of São Paulo.'}
+                ? 'Uma igreja histórica centrada no Evangelho, intencional no discipulado e frutífera na missão na Zona Norte de São Paulo desde 1912.'
+                : 'A historic church grounded in the Gospel, intentional in discipleship, and fruitful in mission in northern São Paulo since 1912.'}
             </p>
-            <div className="pt-2">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#bbd2d0] block mb-2 font-mono">
-                {language === 'pt' ? 'Filiação Denominacional' : 'Denominational Affiliation'}
+            <div className="pt-2 space-y-2">
+              <span className="text-xs uppercase tracking-wider font-bold text-[#bbd2d0] block font-mono">
+                {language === 'pt' ? 'Filiação Denominacional & Registro' : 'Denominational Affiliation & Registry'}
               </span>
-              <p className="text-xs text-gray-300 mb-3">
+              <p className="text-xs text-gray-300">
                 {language === 'pt'
-                  ? 'Filiada à Igreja Cristã Evangélica do Brasil (ICEB).'
-                  : 'Affiliated with the Evangelical Christian Church of Brazil (ICEB).'}
+                  ? 'Filiada à Igreja Cristã Evangélica do Brasil (ICEB / MEAR).'
+                  : 'Affiliated with the Evangelical Christian Church of Brazil (ICEB / MEAR).'}
               </p>
-              <DenominationLogo theme="dark" className="h-10 sm:h-12" />
+              <p className="text-[11px] font-mono text-gray-400">
+                CNPJ: 48.222.723/0001-61
+              </p>
+              <div className="pt-1">
+                <DenominationLogo theme="dark" className="h-10 sm:h-12" />
+              </div>
             </div>
           </div>
 
@@ -178,9 +183,14 @@ export default function Footer({ onChangeTab, language }: FooterProps) {
                 <span>{dict.contactAddress}</span>
               </li>
               <li className="flex items-center">
-                <Phone className="h-4 w-4 text-[#2a8182] mr-2.5 shrink-0" />
-                <a href="tel:1132840000" className="hover:text-white transition-colors">
-                  {dict.contactPhone}
+                <Instagram className="h-4 w-4 text-[#2a8182] mr-2.5 shrink-0" />
+                <a
+                  href="https://www.instagram.com/icenovavidasp/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  @icenovavidasp
                 </a>
               </li>
               <li className="flex items-center">
@@ -221,10 +231,11 @@ export default function Footer({ onChangeTab, language }: FooterProps) {
               <Facebook className="h-5 w-5" />
             </a>
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/icenovavidasp/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram"
+              aria-label="Instagram @icenovavidasp"
+              title="Instagram @icenovavidasp"
               className="text-neutral-500 hover:text-pink-500 transition-colors"
             >
               <Instagram className="h-5 w-5" />

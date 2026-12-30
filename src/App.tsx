@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Language, ActiveTab } from './types';
+import StagingBanner from './components/StagingBanner';
 import TopNavBar from './components/TopNavBar';
 import Footer from './components/Footer';
 import HomeView from './components/HomeView';
@@ -90,6 +91,9 @@ export default function App() {
 
   return (
     <div id="app-root-wrapper" className="min-h-screen flex flex-col bg-slate-50 font-sans antialiased text-gray-800">
+      {/* Staging Notice Banner */}
+      <StagingBanner language={language} />
+
       {/* Universal Top Navigation Header */}
       <TopNavBar
         currentTab={activeTab}

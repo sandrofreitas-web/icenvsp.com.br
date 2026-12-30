@@ -16,25 +16,30 @@ related: [[🏠 Início]] · [[Git — Branches e Histórico]] · [[Design Syste
 | Ícones | Lucide React | ^0.546 |
 | Animações | Motion (Framer) | ^12 |
 | Backend/DB | Supabase | ^2.110 |
-| IA | Google GenAI | ^2.4 |
-| Runtime Dev | Docker + Node | 20-alpine |
+| Runtime Dev | Docker + Node | 22-alpine |
 
 ---
 
 ## 📁 Estrutura de Diretórios
 
-```
-igreja-crist-evan/
+```text
+icenv_site/
 │
 ├── 📂 src/                        ← Código-fonte principal
 │   ├── App.tsx                    ← Root: roteamento entre views
+│   ├── config.ts                  ← Flags de ambiente (ex: IS_LIMITED_MODE)
 │   ├── main.tsx                   ← Entry point do React
 │   ├── data.ts                    ← Conteúdo estático + dicionário PT/EN
 │   ├── types.ts                   ← Tipos TypeScript globais
 │   ├── index.css                  ← Estilos globais + tokens CSS
+│   ├── vite-env.d.ts              ← Tipagens do Vite
+│   │
+│   ├── 📂 assets/                 ← Logos importados pelo Vite (6 arquivos)
+│   │   └── 📂 images/             ← Fotos otimizadas e logo da denominação
 │   │
 │   ├── 📂 components/
 │   │   ├── TopNavBar.tsx          ← Navegação superior (mobile + desktop)
+│   │   ├── StagingBanner.tsx      ← Aviso de ambiente de homologação
 │   │   ├── Footer.tsx             ← Rodapé institucional
 │   │   ├── HomeView.tsx           ← Página Inicial (hero + eventos + sermões)
 │   │   ├── SobreView.tsx          ← Sobre a Igreja (história + liderança)
@@ -42,26 +47,54 @@ igreja-crist-evan/
 │   │   ├── SermoesView.tsx        ← Biblioteca de sermões/pregações
 │   │   ├── EventosView.tsx        ← Agenda de eventos
 │   │   ├── ContatoView.tsx        ← Formulário + mapa de localização
-│   │   ├── AdminView.tsx          ← Painel administrativo (autenticado)
+│   │   ├── AdminView.tsx          ← Shell do painel administrativo (autenticado)
 │   │   ├── ChurchLogo.tsx         ← Logo da ICE Nova Vida
-│   │   └── DenominationLogo.tsx   ← Logo da denominação ICE
+│   │   ├── DenominationLogo.tsx   ← Logo da denominação ICE
+│   │   └── 📂 admin/              ← Módulos do painel admin (7 componentes)
+│   │       ├── AdminLoginView.tsx
+│   │       ├── AdminSetupView.tsx
+│   │       ├── SermonsTab.tsx
+│   │       ├── EventsTab.tsx
+│   │       ├── SchedulesTab.tsx
+│   │       ├── CarouselTab.tsx
+│   │       └── MessagesTab.tsx
 │   │
-│   ├── 📂 lib/
-│   │   └── supabase.ts            ← Cliente Supabase + queries
-│   │
-│   └── 📁 [assets de imagem]      ← Fotos, logos PNG/JPG
+│   └── 📂 lib/
+│       ├── supabase.ts            ← Cliente Supabase + queries
+│       ├── notifications.ts       ← Helpers de WhatsApp e e-mail
+│       └── mealPublicEvents.ts    ← Integração pública de eventos/refeições
+│
+├── 📂 public/
+│   ├── favicon.ico
+│   ├── 📂 brand/                  ← Favicons e variantes do kit de marca (13 arquivos)
+│   └── 📂 docs/                   ← PDFs públicos (ex: sermonario2026.pdf)
+│
+├── 📂 scripts/
+│   ├── deploy-dev.ps1             ← Deploy FTPS para homologação
+│   └── deploy-prod.ps1            ← Deploy FTPS para produção
+│
+├── 📂 supabase/
+│   └── schema.sql                 ← Schema do banco Supabase (tabelas + RLS)
+│
+├── 📂 docs/
+│   ├── v2-UPGRADE-GUIDE.md
+│   └── 📂 designs/                ← Especificações e rascunhos de design
 │
 ├── 📂 vault/                      ← Documentação do projeto (Obsidian)
-├── 📂 stitch_downloads/           ← Designs de referência (HTML + PNG)
 ├── 📂 dist/                       ← Build de produção (gerado pelo Vite)
 │
-├── Dockerfile                     ← Imagem Node 20-alpine para dev
-├── docker-compose.yml             ← Orquestração do container local
-├── schema.sql                     ← Schema do banco Supabase
-├── DESIGN.md                      ← Sistema de design Heritage & Horizon
-├── vite.config.ts                 ← Configuração do Vite
-├── package.json                   ← Dependências e scripts npm
-└── .env                           ← Credenciais Supabase (não commitado)
+├── Dockerfile                     ← Imagem Node 22-alpine (npm ci)
+├── docker-compose.yml             ← Orquestração local (127.0.0.1:3070 → 3000)
+├── .dockerignore                  ← Exclui .env*, docs, vault, scripts, supabase, *.zip
+├── .gitignore
+├── AGENTS.md                      ← Diretrizes e skills do agente
+├── DESIGN.md                      ← Identidade Visual Oficial ICENV 2026
+├── README.md
+├── index.html                     ← lang="pt-BR"
+├── tsconfig.json
+├── vite.config.ts
+├── package.json
+└── package-lock.json
 ```
 
 ---
@@ -72,7 +105,7 @@ O arquivo `App.tsx` controla qual view é exibida via `useState`:
 
 ```typescript
 // Aba ativa inicial
-const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+const [activeTab, setActiveTab] = useState<ActiveTab>(IS_LIMITED_MODE ? 'cultos' : 'home');
 
 // Switch de roteamento
 switch (activeTab) {
@@ -85,9 +118,6 @@ switch (activeTab) {
   case 'admin'   → AdminView
 }
 ```
-
-> [!note]
-> Na versão simplificada do `main` (produção), o switch foi substituído por `return <CultosView />` fixo — apenas a página de Cultos é exibida.
 
 ---
 
@@ -113,5 +143,5 @@ O idioma é controlado pelo `TopNavBar` e propagado via props para todos os comp
 | Sermões | Supabase (`sermons`) | `SERMONS` em `data.ts` |
 | Eventos | Supabase (`events`) | `EVENTS` em `data.ts` |
 | Liderança | `data.ts` (estático) | — |
-| Horários de Culto | `data.ts` (estático) | — |
+| Horários de Culto | Supabase (`weekly_schedules`) | `data.ts` |
 | Conteúdo histórico | `data.ts` (estático) | — |

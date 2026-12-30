@@ -9,10 +9,10 @@ export interface Sermon {
   preacher: { pt: string; en: string };
   date: string;
   theme: { pt: string; en: string };
-  duration: string;
-  videoUrl: string;
-  image: string;
-  verse: string;
+  duration?: string;
+  videoUrl?: string;
+  image?: string;
+  verse?: string;
 }
 
 export interface ChurchEvent {
@@ -25,15 +25,30 @@ export interface ChurchEvent {
   time: string;
   location: { pt: string; en: string };
   category: 'proximos' | 'conferencias' | 'ministerios';
-  image: string;
+  image?: string;
 }
 
 export interface Leader {
   id: string;
   name: string;
   role: { pt: string; en: string };
-  image: string;
+  image?: string;
   bio: { pt: string; en: string };
+  category?: 'pastoral' | 'mesa' | 'presbiterio' | 'diaconia';
+}
+
+export interface LeadershipOfficer {
+  name: string;
+  role: { pt: string; en: string };
+  title?: string;
+  category: 'mesa' | 'presbiterio' | 'diaconia';
+}
+
+export interface LeadershipBiennium {
+  mandato: string;
+  mesa: LeadershipOfficer[];
+  presbiterio: LeadershipOfficer[];
+  diaconia: LeadershipOfficer[];
 }
 
 export interface TimelineEvent {

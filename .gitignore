@@ -6,6 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+!.env.deploy.local.example
+.env.deploy.local
 
 # Skills compiladas
 .claude/skills/
@@ -15,3 +17,4 @@ coverage/
 .github/copilot-instructions.md
 *credenciais*
 docs/*.txt
+*.zip
