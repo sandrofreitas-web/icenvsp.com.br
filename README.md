@@ -45,11 +45,7 @@ Portal web oficial da **Igreja Cristã Evangélica Nova Vida em São Paulo** (fu
    ```
 
 2. **Configurar as Variáveis de Ambiente:**
-   Copie o arquivo de exemplo:
-   ```bash
-   cp .env.example .env
-   ```
-   Preencha no `.env` com suas credenciais do Supabase:
+   Crie um arquivo `.env` na raiz do projeto com suas credenciais do Supabase:
    ```env
    VITE_SUPABASE_URL="https://seu-projeto.supabase.co"
    VITE_SUPABASE_ANON_KEY="sua-anon-key"
