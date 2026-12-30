@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Language, Sermon, SermonarioEntry } from '../types';
 import { DICTIONARY, SERMONARIO_2026, SERMONS } from '../data';
-import { getSermons } from '../lib/supabase';
+import { getSermons } from '../lib/mealPublicApi';
 
 interface SermoesViewProps {
   language: Language;

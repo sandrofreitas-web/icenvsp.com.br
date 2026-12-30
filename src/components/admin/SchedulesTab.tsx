@@ -1,6 +1,6 @@
 import React from 'react';
 import { Clock, Edit2, Trash2, RefreshCw, X, Save } from 'lucide-react';
-import { WeeklySchedule } from '../../lib/supabase';
+import { WeeklySchedule } from '../../lib/mealPublicApi';
 
 interface SchedulesTabProps {
   schedules: WeeklySchedule[];

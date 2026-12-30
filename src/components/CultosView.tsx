@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 import { Language, ActiveTab } from '../types';
 import { DICTIONARY } from '../data';
-import { getWeeklySchedules, WeeklySchedule } from '../lib/supabase';
+import { getWeeklySchedules, WeeklySchedule } from '../lib/mealPublicApi';
 import { IS_LIMITED_MODE } from '../config';
 
 interface CultosViewProps {

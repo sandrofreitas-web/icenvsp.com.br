@@ -2,8 +2,7 @@ import { useState, FormEvent, useEffect, useMemo } from 'react';
 import { Calendar, Clock, MapPin, X, Check, RefreshCw, Sparkles, ArrowRight, Bell } from 'lucide-react';
 import { Language, ChurchEvent } from '../types';
 import { DICTIONARY } from '../data';
-import { getEvents } from '../lib/supabase';
-import { getMealPublicEvents, mergeChurchEvents } from '../lib/mealPublicEvents';
+import { getPublicEvents } from '../lib/mealPublicApi';
 
 interface EventosViewProps {
   language: Language;
@@ -20,12 +19,12 @@ export default function EventosView({ language }: EventosViewProps) {
   const [attendeeEmail, setAttendeeEmail] = useState('');
   const [isRegistrationSuccess, setIsRegistrationSuccess] = useState(false);
 
-  // Fetch events from Supabase + MEAL public projection (non-blocking fallback)
+  // Fetch events directly from ICENV MEAL public API (single source of truth)
   useEffect(() => {
     let active = true;
-    Promise.all([getMealPublicEvents(), getEvents()]).then(([mealItems, supabaseData]) => {
+    getPublicEvents().then((data) => {
       if (active) {
-        setEvents(mergeChurchEvents(mealItems, supabaseData));
+        setEvents(data);
         setLoading(false);
       }
     });

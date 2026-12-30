@@ -2,7 +2,7 @@ import { useState, FormEvent } from 'react';
 import { Send, Check, AlertCircle, Phone } from 'lucide-react';
 import { Language, MessageSubject } from '../types';
 import { DICTIONARY } from '../data';
-import { sendMessage } from '../lib/supabase';
+import { sendMessage } from '../lib/mealPublicApi';
 import churchFrontImg from '../assets/images/fachada-contato.jpg';
 
 interface ContatoViewProps {
